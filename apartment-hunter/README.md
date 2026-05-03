@@ -1,10 +1,10 @@
 # Apartment Hunter - Automated Apartment Listing Scraper
 
-A comprehensive apartment hunting system that automatically scrapes rental listings from multiple sources (Craigslist, Kijiji, Facebook Marketplace), processes them, and generates interactive maps.
+A comprehensive apartment hunting system that automatically scrapes rental listings from Facebook Marketplace, processes them, and generates interactive maps.
 
 ## 🏠 Features
 
-- **Multi-source scraping**: Craigslist, Kijiji, and Facebook Marketplace
+- **Facebook Marketplace scraping**: Automated rental listing collection
 - **Automated filtering**: Filter by price, bedrooms, keywords
 - **Quality scoring**: Automatic ranking of listings based on value
 - **Interactive maps**: Folium-based visualization with markers and heatmaps
@@ -18,9 +18,7 @@ A comprehensive apartment hunting system that automatically scrapes rental listi
 apartment-hunter/
 ├── scrapers/
 │   ├── base_scraper.py       # Base class with common functionality
-│   ├── facebook_scraper.py   # Facebook Marketplace scraper (Playwright)
-│   ├── kijiji_scraper.py     # Kijiji scraper (requests + BeautifulSoup)
-│   └── craigslist_scraper.py # Craigslist scraper (requests + BeautifulSoup)
+│   └── facebook_scraper.py   # Facebook Marketplace scraper (Playwright)
 ├── analyzers/
 │   ├── geocoder.py           # Address to coordinates conversion
 │   ├── filter.py             # Listing filtering and processing
@@ -60,7 +58,6 @@ Edit `config/search_criteria.json`:
   "min_price": 800,
   "bedrooms": ["1 bedroom", "2 bedrooms"],
   "keywords": ["parking", "pets allowed"],
-  "sources": ["kijiji", "craigslist", "facebook"],
   "radius_km": 15
 }
 ```
@@ -95,7 +92,6 @@ python main.py
 | `min_price` | number | Minimum monthly rent |
 | `bedrooms` | array | Desired bedroom counts (e.g., "1 bedroom", "2 bedrooms") |
 | `keywords` | array | Keywords to look for in listings |
-| `sources` | array | Which scrapers to use: "facebook", "kijiji", "craigslist" |
 | `radius_km` | number | Search radius in kilometers |
 
 ## 📊 Output
@@ -143,17 +139,7 @@ crontab -e
 ### Option D: Windows Task Scheduler
 Create a scheduled task to run `main.py` twice daily.
 
-## 🌐 Source-Specific Notes
-
-### Craigslist ✅
-- Works out of the box
-- No login required
-- Simple HTML structure
-
-### Kijiji ⚠️
-- May return 403 errors due to bot protection
-- Consider using residential proxies for production
-- No login required
+## 🌐 Facebook Marketplace Notes
 
 ### Facebook Marketplace 🔐
 - Requires Playwright: `pip install playwright && playwright install chromium`
@@ -164,11 +150,6 @@ Create a scheduled task to run `main.py` twice daily.
 
 ## 🛠️ Troubleshooting
 
-### Kijiji returns 403 Forbidden
-- Kijiji has anti-bot measures
-- Try reducing request frequency
-- Consider using proxies for production use
-
 ### Facebook scraper fails
 - Ensure Playwright is installed: `pip install playwright && playwright install chromium`
 - Add your credentials to `config/.env`
@@ -177,7 +158,7 @@ Create a scheduled task to run `main.py` twice daily.
 
 ### No listings found
 - Check your search criteria in `config/search_criteria.json`
-- Verify locations match the target websites' supported areas
+- Verify locations match Facebook Marketplace's supported areas
 - Try widening price range or bedroom options
 
 ### Geocoding fails
