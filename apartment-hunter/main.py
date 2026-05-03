@@ -40,59 +40,33 @@ def load_config() -> dict:
 
 
 def run_scrapers(config: dict) -> list[dict]:
-    """Run all enabled scrapers and collect listings"""
+    """Run Facebook scraper and collect listings"""
     all_listings = []
-    sources = config.get('sources', ['kijiji', 'craigslist'])  # Facebook disabled by default
     
     print("\n" + "="*60)
     print("STARTING APARTMENT HUNTER")
     print("="*60)
     print(f"Timestamp: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    print(f"Sources: {', '.join(sources)}")
+    print(f"Source: Facebook Marketplace")
     print(f"Locations: {', '.join(config.get('locations', []))}")
     print(f"Price range: ${config.get('min_price', 0)} - ${config.get('max_price', 2000)}")
     print("="*60 + "\n")
     
-    # Import scrapers
-    from scrapers.kijiji_scraper import KijijiScraper
-    from scrapers.craigslist_scraper import CraigslistScraper
+    # Run Facebook scraper
+    if not config.get('fb_email') or not config.get('fb_password'):
+        print("❌ Error: Facebook credentials required")
+        print("Please set FB_EMAIL and FB_PASSWORD in config/.env")
+        return []
     
-    # Run Kijiji scraper
-    if 'kijiji' in sources:
-        try:
-            print("\n[1/3] Running Kijiji scraper...")
-            kijiji = KijijiScraper(config)
-            kijiji_listings = kijiji.scrape()
-            all_listings.extend(kijiji_listings)
-            print(f"✓ Kijiji: Found {len(kijiji_listings)} listings")
-        except Exception as e:
-            print(f"✗ Kijiji scraper failed: {e}")
-    
-    # Run Craigslist scraper
-    if 'craigslist' in sources:
-        try:
-            print("\n[2/3] Running Craigslist scraper...")
-            craigslist = CraigslistScraper(config)
-            craigslist_listings = craigslist.scrape()
-            all_listings.extend(craigslist_listings)
-            print(f"✓ Craigslist: Found {len(craigslist_listings)} listings")
-        except Exception as e:
-            print(f"✗ Craigslist scraper failed: {e}")
-    
-    # Run Facebook scraper (optional - requires credentials)
-    if 'facebook' in sources:
-        if config.get('fb_email') and config.get('fb_password'):
-            try:
-                print("\n[3/3] Running Facebook scraper...")
-                from scrapers.facebook_scraper import FacebookScraper
-                facebook = FacebookScraper(config)
-                facebook_listings = facebook.scrape()
-                all_listings.extend(facebook_listings)
-                print(f"✓ Facebook: Found {len(facebook_listings)} listings")
-            except Exception as e:
-                print(f"✗ Facebook scraper failed: {e}")
-        else:
-            print("\n[3/3] Skipping Facebook (no credentials provided)")
+    try:
+        print("\nRunning Facebook scraper...")
+        from scrapers.facebook_scraper import FacebookScraper
+        facebook = FacebookScraper(config)
+        facebook_listings = facebook.scrape()
+        all_listings.extend(facebook_listings)
+        print(f"✓ Facebook: Found {len(facebook_listings)} listings")
+    except Exception as e:
+        print(f"✗ Facebook scraper failed: {e}")
     
     print("\n" + "="*60)
     print(f"TOTAL LISTINGS FOUND: {len(all_listings)}")
