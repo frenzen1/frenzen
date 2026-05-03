@@ -1,0 +1,22 @@
+```
+# Python compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment variables
+.env
+
+# Data files (processed/generated)
+*.csv
+*.json
+
+# Dependencies (if any local copies)
+site-packages/
+
+```

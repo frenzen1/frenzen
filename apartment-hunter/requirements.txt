@@ -1,0 +1,11 @@
+selenium==4.43.0
+beautifulsoup4==4.14.3
+pandas==3.0.2
+folium==0.20.0
+geopy==2.4.1
+requests==2.33.1
+python-dotenv==1.2.2
+schedule==1.2.2
+
+# Optional - for Facebook scraper (requires manual installation of browser)
+# playwright==1.59.0
